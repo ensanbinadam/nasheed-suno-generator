@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1c140d">
-  <title>استوديو توجيهات الإنشاد الاحترافي | Suno v6 — محدّث نوفمبر 2026</title>
+  <title>استوديو توجيهات الإنشاد والدعاء | Suno v6 — محدّث نوفمبر 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -341,6 +341,43 @@
 
     .preset-button.is-active svg { color: var(--primary-dark); }
 
+    .preset-group-title {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0 0;
+      padding-top: 13px;
+      color: var(--primary-dark);
+      border-top: 1px dashed var(--line);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .preset-group-title::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .preset-button.reference-preset {
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent);
+    }
+
+    .prayer-note {
+      margin: 0;
+      padding: 11px 13px;
+      color: var(--ink-soft);
+      background: var(--accent-soft);
+      border-radius: 11px;
+      font-size: 0.8rem;
+      line-height: 1.65;
+    }
+
     /* ---------- شبكة النموذج ---------- */
     .form-grid {
       display: grid;
@@ -664,6 +701,33 @@
     .reference-grid a, .result-help a { color: var(--primary); }
     @media (max-width: 760px) { .reference-grid { grid-template-columns: 1fr; } }
 
+    .project-mode-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(250px, 0.6fr);
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding: 16px 18px;
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line));
+      border-radius: 16px;
+    }
+    .project-mode-box strong { display: block; font-family: var(--font-display); font-size: 1.03rem; }
+    .project-mode-box p { margin: 3px 0 0; color: var(--muted); font-size: 0.82rem; }
+    .mode-section-title {
+      grid-column: 1 / -1;
+      margin: 2px 0 -2px;
+      padding-bottom: 7px;
+      color: var(--primary-dark);
+      border-bottom: 1px dashed var(--line);
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+    [data-ui-mode][hidden], [data-preset-mode][hidden] { display: none !important; }
+    .prayer-panel-accent { border-color: color-mix(in srgb, var(--accent) 52%, var(--line)); }
+    @media (max-width: 760px) { .project-mode-box { grid-template-columns: 1fr; } }
+
     .section-heading {
       display: flex;
       align-items: center;
@@ -858,7 +922,7 @@
         <span class="brand-mark" aria-hidden="true">ص</span>
         <span class="brand-text">
           <b>صوت بشري</b>
-          <span>استوديو توجيهات الإنشاد · Suno v6 · محدّث نوفمبر 2026</span>
+          <span>استوديو توجيهات الإنشاد والدعاء · Suno v6 · محدّث نوفمبر 2026</span>
         </span>
       </div>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل المظهر">
@@ -869,9 +933,9 @@
 
     <header class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">استوديو الإنشاد البشري</p>
+        <p class="eyebrow">استوديو الإنشاد والدعاء البشري</p>
         <h1>كلماتك، بصوت<br>بشري خالص.</h1>
-        <p class="subtitle">جهّز برومبت إنشاد عربي ومدرسي بأصوات بشرية فقط، وفق قواعد عائلة نماذج v6: أسلوب داخل حد 1000 حرف، موانع في حقل <bdi>Exclude Styles</bdi> لا داخل نص الأسلوب، وبنية مقاطع بتوجيهات أداء لكل مقطع.</p>
+        <p class="subtitle">جهّز برومبت إنشاد عربي أو دعاء وابتهال بأصوات بشرية فقط. يتضمن قسم الدعاء قالبًا مرجعيًا مطابقًا للستايل الذي أثبت نجاحه في التجربة، مع خيارات للمناجاة والأذكار والابتهال.</p>
         <div class="hero-waveform" aria-hidden="true">
           <span style="height:60%; animation-delay:0s"></span>
           <span style="height:100%; animation-delay:0.1s"></span>
@@ -895,85 +959,132 @@
     </header>
 
     <section class="card" aria-labelledby="formTitle">
+      <div class="project-mode-box" aria-label="اختيار نوع المشروع">
+        <div>
+          <strong>اختر نوع المشروع أولًا</strong>
+          <p>ستظهر لك فقط الخيارات المناسبة لنوع العمل حتى لا تختلط إعدادات الإنشاد بإعدادات الدعاء والابتهال.</p>
+        </div>
+        <select id="contentType" aria-label="نوع المشروع">
+          <option value="nasheed" selected>إنشاد وقصائد</option>
+          <option value="prayer">دعاء وابتهال</option>
+        </select>
+      </div>
+
       <div class="preset-section">
-        <h2 class="preset-title">قوالب سريعة</h2>
-        <p class="preset-hint">اختر قالب أداء جاهزًا ثم عدّله بحرية. تبقى كلماتك وتوجيهاتك الإضافية كما هي.</p>
+        <h2 class="preset-title" id="presetTitle">قوالب الإنشاد السريعة</h2>
+        <p class="preset-hint" id="presetHint">اختر قالب إنشاد جاهزًا ثم عدّله بحرية. تبقى كلماتك وتوجيهاتك الإضافية كما هي.</p>
         <div class="preset-grid" aria-label="قوالب الأداء الجاهزة">
-          <button class="preset-button" type="button" data-preset="energeticSchool">
+          <button class="preset-button" type="button" data-preset="energeticSchool" data-preset-mode="nasheed">
             <svg aria-hidden="true"><use href="#i-ascend"/></svg>
             <span class="preset-button-label">
               <span class="preset-button-title">مدرسي حماسي قوي</span>
               <span class="preset-button-desc">صوت بارز · ردود حازمة · تصاعد</span>
             </span>
           </button>
-          <button class="preset-button" type="button" data-preset="heroicVoices">
+          <button class="preset-button" type="button" data-preset="heroicVoices" data-preset-mode="nasheed">
             <svg aria-hidden="true"><use href="#i-seal"/></svg>
             <span class="preset-button-label">
               <span class="preset-button-title">بطولي جهوري</span>
               <span class="preset-button-desc">رنين صدري · مجموعة · ذروة قوية</span>
             </span>
           </button>
-          <button class="preset-button" type="button" data-preset="rousingResponse">
+          <button class="preset-button" type="button" data-preset="rousingResponse" data-preset-mode="nasheed">
             <svg aria-hidden="true"><use href="#i-radiant"/></svg>
             <span class="preset-button-label">
               <span class="preset-button-title">قائد وردّ متحمّس</span>
               <span class="preset-button-desc">نداء واضح · جواب قوي · ختام حاسم</span>
             </span>
           </button>
-          <button class="preset-button" type="button" data-preset="spiritualFree">
+          <button class="preset-button" type="button" data-preset="spiritualFree" data-preset-mode="nasheed">
             <svg aria-hidden="true"><use href="#i-crescent"/></svg>
             <span class="preset-button-label">
               <span class="preset-button-title">روحي بلا إيقاع</span>
               <span class="preset-button-desc">منفرد · تنفّس مسموع · آهات ممتدة</span>
             </span>
           </button>
-          <button class="preset-button" type="button" data-preset="elegyMourning">
+          <button class="preset-button" type="button" data-preset="elegyMourning" data-preset-mode="nasheed">
             <svg aria-hidden="true"><use href="#i-drop"/></svg>
             <span class="preset-button-label">
               <span class="preset-button-title">رثاء حزين مؤثر</span>
               <span class="preset-button-desc">منفرد · تهدّج · وقفات صمت</span>
             </span>
           </button>
-          <button class="preset-button" type="button" data-preset="elegyGroup">
+          <button class="preset-button" type="button" data-preset="elegyGroup" data-preset-mode="nasheed">
             <svg aria-hidden="true"><use href="#i-halo"/></svg>
             <span class="preset-button-label">
               <span class="preset-button-title">رثاء جماعي وقور</span>
               <span class="preset-button-desc">مجموعة · مواساة · تناغم هادئ</span>
             </span>
           </button>
-          <button class="preset-button" type="button" data-preset="boysSchool">
+          <button class="preset-button" type="button" data-preset="boysSchool" data-preset-mode="nasheed">
             <svg aria-hidden="true"><use href="#i-ascend"/></svg>
             <span class="preset-button-label">
               <span class="preset-button-title">أولاد مدرسي نشيط</span>
               <span class="preset-button-desc">مجموعة · قائد ورد · سريع</span>
             </span>
           </button>
-          <button class="preset-button" type="button" data-preset="girlsSchool">
+          <button class="preset-button" type="button" data-preset="girlsSchool" data-preset-mode="nasheed">
             <svg aria-hidden="true"><use href="#i-radiant"/></svg>
             <span class="preset-button-label">
               <span class="preset-button-title">بنات مدرسي مشرق</span>
               <span class="preset-button-desc">مجموعة · فرِح · موحّد</span>
             </span>
           </button>
-          <button class="preset-button" type="button" data-preset="maleReverent">
+          <button class="preset-button" type="button" data-preset="maleReverent" data-preset-mode="nasheed">
             <svg aria-hidden="true"><use href="#i-crescent"/></svg>
             <span class="preset-button-label">
               <span class="preset-button-title">رجالي خاشع</span>
               <span class="preset-button-desc">مجموعة · هادئ · تناغم خفيف</span>
             </span>
           </button>
-          <button class="preset-button" type="button" data-preset="femaleWarm">
+          <button class="preset-button" type="button" data-preset="femaleWarm" data-preset-mode="nasheed">
             <svg aria-hidden="true"><use href="#i-halo"/></svg>
             <span class="preset-button-label">
               <span class="preset-button-title">نسائي دافئ</span>
               <span class="preset-button-desc">مجموعة · وجداني · متوسط</span>
             </span>
           </button>
-          <button class="preset-button" type="button" data-preset="ceremonial">
+          <button class="preset-button" type="button" data-preset="ceremonial" data-preset-mode="nasheed">
             <svg aria-hidden="true"><use href="#i-seal"/></svg>
             <span class="preset-button-label">
               <span class="preset-button-title">احتفال مدرسي رسمي</span>
               <span class="preset-button-desc">مجموعة · رسمي · موحّد</span>
+            </span>
+          </button>
+
+          <button class="preset-button reference-preset" type="button" data-preset="prayerReference" data-preset-mode="prayer">
+            <svg aria-hidden="true"><use href="#i-crescent"/></svg>
+            <span class="preset-button-label">
+              <span class="preset-button-title">دعاء خاشع — القالب المُجرّب</span>
+              <span class="preset-button-desc">مطابق للستايل الناجح · رجل متوسط العمر · جاف قريب</span>
+            </span>
+          </button>
+          <button class="preset-button" type="button" data-preset="prayerNatural" data-preset-mode="prayer">
+            <svg aria-hidden="true"><use href="#i-guard"/></svg>
+            <span class="preset-button-label">
+              <span class="preset-button-title">دعاء خاشع طبيعي</span>
+              <span class="preset-button-desc">متأنٍ · يتبع المعنى · خشونة خفيفة</span>
+            </span>
+          </button>
+          <button class="preset-button" type="button" data-preset="prayerMunajat" data-preset-mode="prayer">
+            <svg aria-hidden="true"><use href="#i-halo"/></svg>
+            <span class="preset-button-label">
+              <span class="preset-button-title">مناجاة هادئة عميقة</span>
+              <span class="preset-button-desc">حميمي · أبطأ · وقفات أطول</span>
+            </span>
+          </button>
+          <button class="preset-button" type="button" data-preset="prayerIbtihal" data-preset-mode="prayer">
+            <svg aria-hidden="true"><use href="#i-radiant"/></svg>
+            <span class="preset-button-label">
+              <span class="preset-button-title">ابتهال وقور مؤثر</span>
+              <span class="preset-button-desc">جلال · تعبير أوسع · بلا غناء لحني</span>
+            </span>
+          </button>
+          <button class="preset-button" type="button" data-preset="prayerAdhkar" data-preset-mode="prayer">
+            <svg aria-hidden="true"><use href="#i-seal"/></svg>
+            <span class="preset-button-label">
+              <span class="preset-button-title">أذكار واضحة متزنة</span>
+              <span class="preset-button-desc">نطق دقيق · سرعة طبيعية · تعبير مقيد</span>
             </span>
           </button>
         </div>
@@ -986,8 +1097,8 @@
             <span class="counter" id="lineCounter">0 سطر</span>
           </label>
           <textarea id="lyricsInput" placeholder="ألصق القصيدة هنا، واجعل كل بيت أو شطر في سطر مستقل..." spellcheck="true"></textarea>
-          <span class="microcopy">تظل كلماتك كما كتبتها. يُضاف «آه» أو تكرار آخر عبارة فقط عند تفعيل خيارهما.</span>
-          <details class="human-options">
+          <span class="microcopy" id="lyricsMicrocopy">تظل كلماتك كما كتبتها. يُضاف «آه» أو تكرار آخر عبارة فقط عند تفعيل خيارهما.</span>
+          <details class="human-options" id="chorusOptions" data-ui-mode="nasheed">
             <summary>لازمة اختيارية وبناء الكلمات</summary>
             <div class="human-options-body">
               <div>
@@ -1016,15 +1127,16 @@
         </div>
 
         <aside class="settings" aria-label="إعدادات الأداء">
-          <h2>إعدادات الأداء</h2>
+          <h2 id="settingsTitle">إعدادات الإنشاد</h2>
 
           <div class="guardrail">
             <strong><svg aria-hidden="true"><use href="#i-guard"/></svg>هدف ثابت في البرومبت والموانع</strong>
-            أصوات بشرية طبيعية فقط؛ بلا موسيقى أو آلات أو طبول أو إيقاع فموي أو تقليد صوتي للآلات.
+            أصوات بشرية طبيعية فقط؛ للإنشاد أو الدعاء. بلا موسيقى أو آلات أو طبول أو إيقاع فموي أو تقليد صوتي للآلات.
             <span class="microcopy">في v6 تُكتب الموانع في حقل <bdi>Exclude Styles</bdi> منفصلة عن نص الأسلوب، لأن النماذج تتجاهل صيغة النفي المكتوبة داخل البرومبت نفسه.</span>
           </div>
 
           <div class="settings-grid">
+            <div class="mode-section-title">الصوت والنطق — إعدادات أساسية</div>
             <div class="wide">
               <label class="field-label" for="promptLanguage">لغة توجيهات الأسلوب والموانع</label>
               <select id="promptLanguage">
@@ -1048,25 +1160,26 @@
                 <optgroup label="رجال">
                   <option value="maleSolo">رجل — صوت منفرد</option>
                   <option value="maleDuet">رجلان — ثنائي متجانس</option>
-                  <option value="menChoir">رجال — مجموعة إنشادية</option>
+                  <option value="menChoir">رجال — مجموعة صوتية</option>
                 </optgroup>
                 <optgroup label="نساء">
                   <option value="femaleSolo">امرأة — صوت منفرد</option>
                   <option value="femaleDuet">امرأتان — ثنائي متجانس</option>
-                  <option value="womenChoir">نساء — مجموعة إنشادية</option>
+                  <option value="womenChoir">نساء — مجموعة صوتية</option>
                 </optgroup>
-                <optgroup label="إنشاد مدرسي للأولاد">
+                <optgroup label="أصوات الأولاد">
                   <option value="boySolo">ولد — صوت طفولي منفرد</option>
-                  <option value="boysChoir">أولاد — مجموعة مدرسية</option>
+                  <option value="boysChoir">أولاد — مجموعة صوتية</option>
                 </optgroup>
-                <optgroup label="إنشاد مدرسي للبنات">
+                <optgroup label="أصوات البنات">
                   <option value="girlSolo">بنت — صوت طفولي منفرد</option>
-                  <option value="girlsChoir">بنات — مجموعة مدرسية</option>
+                  <option value="girlsChoir">بنات — مجموعة صوتية</option>
                 </optgroup>
               </select>
             </div>
 
-            <div>
+            <div class="mode-section-title" data-ui-mode="nasheed">خيارات الإنشاد</div>
+            <div data-ui-mode="nasheed">
               <label class="field-label" for="performanceStyle">طابع الأداء</label>
               <select id="performanceStyle">
                 <option value="spiritualSad">روحي حزين وخافت</option>
@@ -1083,7 +1196,7 @@
               </select>
             </div>
 
-            <div>
+            <div data-ui-mode="nasheed">
               <label class="field-label" for="vocalEnergy">قوة الأداء الصوتي</label>
               <select id="vocalEnergy">
                 <option value="auto" selected>تلقائي حسب الطابع</option>
@@ -1096,7 +1209,7 @@
               <span class="microcopy">الحماس يُبنى من قوة الإلقاء وبروز الصوت والتفاعل؛ سرعة الكلام اختيار مستقل.</span>
             </div>
 
-            <div>
+            <div data-ui-mode="nasheed">
               <label class="field-label" for="energyCurve">تدرّج الأداء خلال النشيد</label>
               <select id="energyCurve">
                 <option value="auto" selected>تلقائي حسب الطابع واللمسات</option>
@@ -1108,7 +1221,7 @@
               </select>
             </div>
 
-            <div>
+            <div data-ui-mode="nasheed">
               <label class="field-label" for="arrangement">طريقة التوزيع البشري</label>
               <select id="arrangement">
                 <option value="unison" selected>أداء موحّد بصوت واحد</option>
@@ -1118,7 +1231,7 @@
               </select>
             </div>
 
-            <div>
+            <div data-ui-mode="nasheed">
               <label class="field-label" for="tempo">سرعة الإنشاد</label>
               <select id="tempo">
                 <option value="free" selected>إلقاء حر بلا نبض أو إيقاع</option>
@@ -1153,7 +1266,7 @@
               </select>
             </div>
 
-            <div>
+            <div data-ui-mode="nasheed">
               <label class="field-label" for="chunkSize">حجم كل مقطع</label>
               <select id="chunkSize">
                 <option value="2">سطران</option>
@@ -1164,7 +1277,106 @@
             </div>
           </div>
 
-          <details class="human-options">
+          <details class="human-options prayer-panel-accent" id="prayerOptions" data-ui-mode="prayer" open>
+            <summary>إعدادات الدعاء والابتهال</summary>
+            <div class="human-options-body settings-grid">
+              <p class="prayer-note wide"><strong>القالب المرجعي:</strong> عند اختيار «مطابق للستايل المُجرّب» واللغة الإنجليزية، يخرج وصف الأسلوب نفسه حرفيًا دون إضافات، ما لم تكتب توجيهات إضافية يدويًا.</p>
+              <div>
+                <label class="field-label" for="prayerProfile">نمط الدعاء</label>
+                <select id="prayerProfile">
+                  <option value="reference" selected>مطابق للستايل المُجرّب</option>
+                  <option value="natural">دعاء خاشع طبيعي</option>
+                  <option value="munajat">مناجاة هادئة عميقة</option>
+                  <option value="ibtihal">ابتهال وقور مؤثر</option>
+                  <option value="adhkar">أذكار واضحة متزنة</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="voiceAge">العمر الصوتي</label>
+                <select id="voiceAge">
+                  <option value="auto">تلقائي</option>
+                  <option value="youngAdult">شاب بالغ</option>
+                  <option value="middleAged" selected>متوسط العمر</option>
+                  <option value="mature">ناضج مائل للكِبر</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="prayerRegister">طبقة الصوت في الدعاء</label>
+                <select id="prayerRegister">
+                  <option value="comfortable">مريحة وطبيعية</option>
+                  <option value="low">منخفضة وممتلئة</option>
+                  <option value="middle" selected>متوسطة واضحة — مرجعي</option>
+                  <option value="high">أعلى بإشراق طبيعي</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="meaningExpression">التعبير بحسب المعنى</label>
+                <select id="meaningExpression">
+                  <option value="restrained">مقيّد وهادئ</option>
+                  <option value="natural" selected>طبيعي يتبع معنى الدعاء</option>
+                  <option value="deep">عميق ومتضرّع</option>
+                  <option value="dynamic">متدرّج بتغيّر واضح لكن طبيعي</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="recordingProfile">طابع التسجيل</label>
+                <select id="recordingProfile">
+                  <option value="referenceDry" selected>قريب وجاف — مرجعي</option>
+                  <option value="intimateDry">قريب جدًا وحميم</option>
+                  <option value="subtleRoom">قريب مع أجواء غرفة خفيفة</option>
+                  <option value="warmRoom">دافئ مع أجواء لطيفة</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="prayerReverb">قوة الصدى والحيّز الصوتي</label>
+                <select id="prayerReverb">
+                  <option value="veryDry">جاف جدًا</option>
+                  <option value="referenceMinimal" selected>خفيف جدًا — مرجعي</option>
+                  <option value="subtle">خفيف طبيعي</option>
+                  <option value="gentleSpacious">متوسط وقور</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="endingReverb">الصدى في الخاتمة</label>
+                <select id="endingReverb">
+                  <option value="consistent" selected>ثابت مثل بقية التسجيل — مرجعي</option>
+                  <option value="slightLift">يزداد قليلًا في النهاية</option>
+                  <option value="controlledTail">ذيل قصير مضبوط في النهاية</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="prayerPauses">الوقفات بين الدعوات</label>
+                <select id="prayerPauses">
+                  <option value="natural" selected>طبيعية — مرجعي</option>
+                  <option value="slightlyLong">أطول قليلًا</option>
+                  <option value="deep">عميقة بين الدعوات</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="supplicationDepth">درجة التضرّع</label>
+                <select id="supplicationDepth">
+                  <option value="balanced">متزن ووقور</option>
+                  <option value="reverent" selected>خاشع — مرجعي</option>
+                  <option value="deep">عميق ومؤثر</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="prayerPace">سرعة الإلقاء</label>
+                <select id="prayerPace">
+                  <option value="reference" selected>متأنٍ غير متعجل — مرجعي</option>
+                  <option value="slow">بطيء ومتأمل</option>
+                  <option value="verySlow">بطيء جدًا مع فسحات أوسع</option>
+                  <option value="moderate">طبيعي متزن</option>
+                </select>
+              </div>
+              <div class="wide">
+                <label class="check"><input type="checkbox" id="plainPrayerLyrics" checked> في الدعاء: اترك النص مباشرًا بلا وسوم <bdi dir="ltr">Verse / Chorus</bdi></label>
+                <span class="microcopy">يوصى بتفعيله للدعاء والأذكار حتى يبقى النص أقرب إلى التلاوة التعبدية ولا يتجه إلى بنية الأغنية. غيّر خيارًا واحدًا فقط في كل تجربة حتى تحفظ الرصيد.</span>
+              </div>
+            </div>
+          </details>
+
+          <details class="human-options" data-ui-mode="nasheed">
             <summary>بنية المقاطع وضبط v6</summary>
             <div class="human-options-body settings-grid">
               <div>
@@ -1227,7 +1439,7 @@
             </div>
           </details>
 
-          <div class="check-list">
+          <div class="check-list" data-ui-mode="nasheed">
             <label class="check"><input type="checkbox" id="smartAlignment" checked> مواءمة التوجيهات المتعارضة مع قوة الأداء</label>
             <p class="performance-note" id="alignmentNote" role="status" hidden></p>
             <label class="check"><input type="checkbox" id="clearDiction" checked> وضوح الكلمات والحروف للإنشاد المدرسي</label>
@@ -1237,7 +1449,7 @@
             <span class="microcopy">توجيهات الآهات والصدى تطلب أصواتًا بشرية وأجواء تسجيل طبيعية.</span>
           </div>
 
-          <details class="human-options">
+          <details class="human-options" data-ui-mode="nasheed">
             <summary>طريقة إخراج الصوت والتعبير</summary>
             <div class="human-options-body settings-grid">
               <div>
@@ -1296,7 +1508,7 @@
             </div>
           </details>
 
-          <details class="human-options">
+          <details class="human-options" data-ui-mode="nasheed">
             <summary>المجموعة والبداية والخاتمة</summary>
             <div class="human-options-body settings-grid">
               <div>
@@ -1341,7 +1553,7 @@
             </div>
           </details>
 
-          <div class="settings-grid">
+          <div class="settings-grid" data-ui-mode="nasheed">
             <div>
               <label class="field-label" for="breathLevel">وضوح التنفّس</label>
               <select id="breathLevel">
@@ -1365,7 +1577,7 @@
             </div>
           </div>
 
-          <details class="human-options">
+          <details class="human-options" data-ui-mode="nasheed">
             <summary>لمسات بشرية إضافية اختيارية</summary>
             <div class="human-options-body">
               <label class="check"><input type="checkbox" id="softHumanIntro"> بداية هادئة بمقطع «آه» بشري طبيعي</label>
@@ -1378,7 +1590,7 @@
           </details>
 
           <details class="human-options">
-            <summary>توجيهات وموانع إضافية</summary>
+            <summary id="customOptionsSummary">توجيهات وموانع إضافية</summary>
             <div class="human-options-body">
               <div>
                 <label class="field-label" for="customDirections">توجيهات أداء إضافية</label>
@@ -1396,10 +1608,13 @@
 
       <div class="selection-preview" aria-live="polite">
         <strong>اختيارك:</strong>
+        <span class="selection-chip" id="selectedContentType">إنشاد وقصائد</span>
         <span class="selection-chip" id="selectedVoice">رجل — صوت منفرد</span>
-        <span class="selection-chip" id="selectedMood">نشيد مدرسي واضح</span>
+        <span class="selection-chip" id="selectedMood" data-ui-mode="nasheed">نشيد مدرسي واضح</span>
+        <span class="selection-chip" id="selectedPrayerProfile" data-ui-mode="prayer">القالب المرجعي</span>
+        <span class="selection-chip" id="selectedPrayerReverb" data-ui-mode="prayer">صدى خفيف جدًا — مرجعي</span>
         <span class="selection-chip" id="selectedTempo">متوسطة وثابتة</span>
-        <span class="selection-chip" id="selectedEnergy">قوة الأداء: تلقائية</span>
+        <span class="selection-chip" id="selectedEnergy" data-ui-mode="nasheed">قوة الأداء: تلقائية</span>
         <span class="selection-chip">بشري فقط · بلا آلات</span>
       </div>
 
@@ -1443,7 +1658,7 @@
       </details>
 
       <div class="actions">
-        <button class="button button-primary" id="generateButton" type="button">توليد وتقسيم المقاطع</button>
+        <button class="button button-primary" id="generateButton" type="button">توليد وتجهيز المقاطع</button>
         <button class="button button-secondary" id="clearButton" type="button">مسح الكلمات والنتائج</button>
       </div>
     </section>
@@ -1461,7 +1676,7 @@
         </div>
       </div>
 
-      <p class="stale-note" id="staleNote" role="status" hidden>تغيّرت الكلمات أو الإعدادات. اضغط «توليد وتقسيم المقاطع» لتحديث النتائج قبل نسخها.</p>
+      <p class="stale-note" id="staleNote" role="status" hidden>تغيّرت الكلمات أو الإعدادات. اضغط «توليد وتجهيز المقاطع» لتحديث النتائج قبل نسخها.</p>
 
       <div class="performance-note result-help">
         <strong>ملف الأداء الذي بُنيت عليه الصياغة</strong>
@@ -1515,6 +1730,20 @@
   <script>
     const elements = {
       lyrics: document.getElementById("lyricsInput"),
+      formTitle: document.getElementById("formTitle"),
+      contentType: document.getElementById("contentType"),
+      prayerOptions: document.getElementById("prayerOptions"),
+      prayerProfile: document.getElementById("prayerProfile"),
+      voiceAge: document.getElementById("voiceAge"),
+      prayerRegister: document.getElementById("prayerRegister"),
+      meaningExpression: document.getElementById("meaningExpression"),
+      recordingProfile: document.getElementById("recordingProfile"),
+      prayerReverb: document.getElementById("prayerReverb"),
+      endingReverb: document.getElementById("endingReverb"),
+      prayerPauses: document.getElementById("prayerPauses"),
+      supplicationDepth: document.getElementById("supplicationDepth"),
+      prayerPace: document.getElementById("prayerPace"),
+      plainPrayerLyrics: document.getElementById("plainPrayerLyrics"),
       model: document.getElementById("sunoModel"),
       modelHint: document.getElementById("modelHint"),
       styleDensity: document.getElementById("styleDensity"),
@@ -1583,8 +1812,17 @@
       themeToggle: document.getElementById("themeToggle"),
       themeIcon: document.getElementById("themeIcon"),
       themeLabel: document.getElementById("themeLabel"),
+      presetTitle: document.getElementById("presetTitle"),
+      presetHint: document.getElementById("presetHint"),
+      lyricsMicrocopy: document.getElementById("lyricsMicrocopy"),
+      chorusOptions: document.getElementById("chorusOptions"),
+      settingsTitle: document.getElementById("settingsTitle"),
+      customOptionsSummary: document.getElementById("customOptionsSummary"),
+      selectedContentType: document.getElementById("selectedContentType"),
       selectedVoice: document.getElementById("selectedVoice"),
       selectedMood: document.getElementById("selectedMood"),
+      selectedPrayerProfile: document.getElementById("selectedPrayerProfile"),
+      selectedPrayerReverb: document.getElementById("selectedPrayerReverb"),
       selectedTempo: document.getElementById("selectedTempo"),
       selectedEnergy: document.getElementById("selectedEnergy")
     };
@@ -1597,6 +1835,16 @@
     const modelLimits = { style: 1000, lyrics: 5000, exclude: 1000 };
     const generationLimits = { sourceChars: 1_000_000, chunks: 500, expandedChars: 250_000, expandedLines: 5_000, lineChars: 10_000 };
     const importEditorLineLimit = 25_000;
+
+    const GOLDEN_PRAYER_STYLE_EN = "Unaccompanied Arabic religious vocal, no instruments; middle-aged male voice in a slightly rough, mid-range register, clear measured recitation; steady unhurried phrasing; close, dry recording with minimal reverb.";
+    const GOLDEN_PRAYER_STYLE_AR = "أداء ديني عربي منفرد بلا مصاحبة؛ صوت رجل متوسط العمر بخشونة خفيفة وفي مجال متوسط، قراءة واضحة ومتأنية؛ عبارات ثابتة غير متعجلة؛ تسجيل قريب وجاف بصدى ضئيل جدًا.";
+
+    function isPrayerMode() { return elements.contentType.value === "prayer"; }
+    function getActiveTempoKey() { return isPrayerMode() ? ({ reference: "free", slow: "slow", verySlow: "verySlow", moderate: "moderate" }[elements.prayerPace.value] || "free") : elements.tempo.value; }
+    function getPrayerTexture() {
+      if (elements.texture.value !== "auto") return elements.texture.value;
+      return ({ reference: "grain", natural: "grain", munajat: "hushed", ibtihal: "resonant", adhkar: "natural" }[elements.prayerProfile.value] || "natural");
+    }
 
     const modelHints = {
       "v6": "الافتراضي: الأدق في اتباع الوصف، ويضيف عناصر غير مطلوبة أقل من غيره. Variety فيه Normal افتراضيًا فاضبطه على Off. 10 اعتمادات لكل توليد (20 مع Max Mode).",
@@ -1676,6 +1924,7 @@
 
     const tempoWordsPerMinute = {
       free: 75,
+      verySlow: 65,
       slow: 90,
       moderate: 120,
       lively: 150
@@ -1772,11 +2021,62 @@
         naturalBreaths: true, humming: false, naturalRoom: true,
         softHumanIntro: false, dynamicRise: true, humanRepeat: true,
         heldEnding: true, softGroupEnding: false
+      },
+      prayerReference: {
+        contentType: "prayer", language: "en", prayerProfile: "reference", vocal: "maleSolo",
+        voiceAge: "middleAged", prayerRegister: "middle", meaningExpression: "natural", recordingProfile: "referenceDry",
+        prayerReverb: "referenceMinimal", endingReverb: "consistent", prayerPauses: "natural", supplicationDepth: "reverent", prayerPace: "reference",
+        performance: "reverent", arrangement: "unison", tempo: "free", texture: "grain", energy: "2",
+        curve: "steady", technique: "natural", articulation: "clear", register: "middle",
+        pronunciation: "formal", clearDiction: true, naturalBreaths: true, breathLevel: "natural",
+        humming: false, naturalRoom: false, softHumanIntro: false, dynamicRise: false, humanRepeat: false,
+        heldEnding: false, softGroupEnding: false, sectionCue: "off", barCounts: "off", endTag: "none",
+        groupTags: false, lockLyrics: true, plainPrayerLyrics: true
+      },
+      prayerNatural: {
+        contentType: "prayer", language: "en", prayerProfile: "natural", vocal: "maleSolo",
+        voiceAge: "middleAged", prayerRegister: "middle", meaningExpression: "natural", recordingProfile: "referenceDry",
+        prayerReverb: "referenceMinimal", endingReverb: "consistent", prayerPauses: "natural", supplicationDepth: "reverent", prayerPace: "reference",
+        performance: "reverent", arrangement: "unison", tempo: "free", texture: "grain", energy: "2",
+        curve: "steady", technique: "natural", articulation: "connected", register: "middle",
+        pronunciation: "formal", clearDiction: true, naturalBreaths: true, breathLevel: "natural",
+        humming: false, naturalRoom: false, softHumanIntro: false, dynamicRise: false, humanRepeat: false,
+        heldEnding: false, softGroupEnding: false, sectionCue: "off", endTag: "none", groupTags: false, plainPrayerLyrics: true
+      },
+      prayerMunajat: {
+        contentType: "prayer", language: "en", prayerProfile: "munajat", vocal: "maleSolo",
+        voiceAge: "middleAged", prayerRegister: "low", meaningExpression: "deep", recordingProfile: "intimateDry",
+        prayerReverb: "veryDry", endingReverb: "consistent", prayerPauses: "deep", supplicationDepth: "deep", prayerPace: "slow",
+        performance: "reverent", arrangement: "unison", tempo: "slow", texture: "hushed", energy: "1",
+        curve: "steady", technique: "soft", articulation: "connected", register: "low", silencePauses: "long",
+        pronunciation: "formal", clearDiction: true, naturalBreaths: true, breathLevel: "natural",
+        humming: false, naturalRoom: false, softHumanIntro: false, dynamicRise: false, humanRepeat: false,
+        heldEnding: false, softGroupEnding: false, sectionCue: "off", endTag: "none", groupTags: false, plainPrayerLyrics: true
+      },
+      prayerIbtihal: {
+        contentType: "prayer", language: "en", prayerProfile: "ibtihal", vocal: "maleSolo",
+        voiceAge: "middleAged", prayerRegister: "middle", meaningExpression: "dynamic", recordingProfile: "subtleRoom",
+        prayerReverb: "subtle", endingReverb: "slightLift", prayerPauses: "slightlyLong", supplicationDepth: "deep", prayerPace: "reference",
+        performance: "reverent", arrangement: "unison", tempo: "free", texture: "resonant", energy: "3",
+        curve: "contrast", technique: "natural", articulation: "connected", register: "middle", silencePauses: "brief",
+        pronunciation: "formal", clearDiction: true, naturalBreaths: true, breathLevel: "natural",
+        humming: false, naturalRoom: true, softHumanIntro: false, dynamicRise: false, humanRepeat: false,
+        heldEnding: false, softGroupEnding: false, sectionCue: "off", endTag: "none", groupTags: false, plainPrayerLyrics: true
+      },
+      prayerAdhkar: {
+        contentType: "prayer", language: "en", prayerProfile: "adhkar", vocal: "maleSolo",
+        voiceAge: "middleAged", prayerRegister: "middle", meaningExpression: "restrained", recordingProfile: "referenceDry",
+        prayerReverb: "referenceMinimal", endingReverb: "consistent", prayerPauses: "natural", supplicationDepth: "balanced", prayerPace: "moderate",
+        performance: "reverent", arrangement: "unison", tempo: "moderate", texture: "natural", energy: "2",
+        curve: "steady", technique: "natural", articulation: "clear", register: "middle", silencePauses: "brief",
+        pronunciation: "formal", clearDiction: true, naturalBreaths: true, breathLevel: "natural",
+        humming: false, naturalRoom: false, softHumanIntro: false, dynamicRise: false, humanRepeat: false,
+        heldEnding: false, softGroupEnding: false, sectionCue: "off", endTag: "none", groupTags: false, plainPrayerLyrics: true
       }
     };
 
     const settingElements = [
-      elements.model, elements.language, elements.texture, elements.breathLevel,
+      elements.model, elements.language, elements.contentType, elements.prayerProfile, elements.voiceAge, elements.prayerRegister, elements.meaningExpression, elements.recordingProfile, elements.prayerReverb, elements.endingReverb, elements.prayerPauses, elements.supplicationDepth, elements.prayerPace, elements.plainPrayerLyrics, elements.texture, elements.breathLevel,
       elements.energy, elements.curve, elements.technique, elements.articulation, elements.register,
       elements.elegyTone, elements.silencePauses,
       elements.ensemble, elements.response, elements.entrance, elements.ending, elements.smartAlignment,
@@ -1793,9 +2093,35 @@
     const initialSettings = getSettings();
 
     function updateSelectionPreview() {
+      const prayer = isPrayerMode();
+      document.querySelectorAll("[data-ui-mode]").forEach(node => {
+        node.hidden = node.dataset.uiMode !== (prayer ? "prayer" : "nasheed");
+      });
+      document.querySelectorAll("[data-preset-mode]").forEach(node => {
+        node.hidden = node.dataset.presetMode !== (prayer ? "prayer" : "nasheed");
+      });
+      elements.selectedContentType.textContent = prayer ? "دعاء وابتهال" : "إنشاد وقصائد";
+      elements.formTitle.textContent = prayer ? "نص الدعاء أو الابتهال" : "أبيات القصيدة";
+      elements.settingsTitle.textContent = prayer ? "إعدادات الدعاء والابتهال" : "إعدادات الإنشاد";
+      elements.presetTitle.textContent = prayer ? "قوالب الدعاء والابتهال" : "قوالب الإنشاد السريعة";
+      elements.presetHint.textContent = prayer
+        ? "اختر قالب دعاء جاهزًا. القالب المُجرّب يبقى المرجع، ثم غيّر عنصرًا واحدًا فقط عند الحاجة."
+        : "اختر قالب إنشاد جاهزًا ثم عدّله بحرية. تبقى كلماتك وتوجيهاتك الإضافية كما هي.";
+      elements.customOptionsSummary.textContent = prayer ? "توجيهات وموانع إضافية للدعاء" : "توجيهات وموانع إضافية";
+      elements.lyricsMicrocopy.textContent = prayer
+        ? "يبقى نص الدعاء كما كتبته، ويُرسل مباشرة بلا لازمة أو ترديد تلقائي عند تفعيل النص المباشر."
+        : "تظل كلماتك كما كتبتها. يُضاف «آه» أو تكرار آخر عبارة فقط عند تفعيل خيارهما.";
+      elements.lyrics.placeholder = prayer
+        ? "ألصق نص الدعاء أو الأذكار هنا، واجعل كل جملة أو عبارة رئيسية في سطر مستقل..."
+        : "ألصق القصيدة هنا، واجعل كل بيت أو شطر في سطر مستقل...";
+      elements.error.textContent = prayer ? "أدخل نص الدعاء أو الابتهال أولًا." : "أدخل أبيات القصيدة أولًا.";
+      elements.prayerOptions.open = prayer;
+      [elements.prayerProfile, elements.voiceAge, elements.prayerRegister, elements.meaningExpression, elements.recordingProfile, elements.prayerReverb, elements.endingReverb, elements.prayerPauses, elements.supplicationDepth, elements.prayerPace, elements.plainPrayerLyrics].forEach(input => { input.disabled = !prayer; });
       elements.selectedVoice.textContent = elements.vocal.options[elements.vocal.selectedIndex].text;
       elements.selectedMood.textContent = elements.performance.options[elements.performance.selectedIndex].text;
-      elements.selectedTempo.textContent = elements.tempo.options[elements.tempo.selectedIndex].text;
+      elements.selectedPrayerProfile.textContent = elements.prayerProfile.options[elements.prayerProfile.selectedIndex].text;
+      elements.selectedPrayerReverb.textContent = elements.prayerReverb.options[elements.prayerReverb.selectedIndex].text;
+      elements.selectedTempo.textContent = prayer ? elements.prayerPace.options[elements.prayerPace.selectedIndex].text : elements.tempo.options[elements.tempo.selectedIndex].text;
       elements.modelHint.textContent = modelHints[elements.model.value];
       elements.breathLevel.disabled = !elements.naturalBreaths.checked;
       elements.hummingPlacement.disabled = !elements.humming.checked;
@@ -1853,7 +2179,7 @@
     function applyPreset(name, button) {
       const preset = presets[name];
       if (!preset) return;
-      const baseline = { texture: "auto", breathLevel: "natural", hummingPlacement: "background", hummingLength: "short",
+      const baseline = { contentType: "nasheed", prayerProfile: "reference", voiceAge: "middleAged", prayerRegister: "middle", meaningExpression: "natural", recordingProfile: "referenceDry", prayerReverb: "referenceMinimal", endingReverb: "consistent", prayerPauses: "natural", supplicationDepth: "reverent", prayerPace: "reference", plainPrayerLyrics: true, texture: "auto", breathLevel: "natural", hummingPlacement: "background", hummingLength: "short",
         energy: "auto", curve: "auto", technique: "auto", articulation: "auto", register: "comfortable",
         ensemble: "auto", response: "auto", entrance: "auto", ending: "auto", smartAlignment: true,
         sectionCue: "light", barCounts: "off", endTag: "end", styleDensity: "compact",
@@ -1870,7 +2196,7 @@
       updateSelectionPreview();
       saveSettings();
       markResultsStale();
-      showToast("تم تطبيق القالب البشري الجاهز");
+      showToast(isPrayerMode() ? "تم تطبيق قالب الدعاء والابتهال" : "تم تطبيق القالب البشري الجاهز");
     }
 
     function getLines() {
@@ -1900,7 +2226,7 @@
 
     async function copyText(text, successMessage) {
       if (resultsStale) {
-        showToast("حدّث النتائج أولًا بالضغط على توليد وتقسيم المقاطع");
+        showToast("حدّث النتائج أولًا بالضغط على توليد وتجهيز المقاطع");
         return false;
       }
       try {
@@ -2055,7 +2381,154 @@
       return resolved;
     }
 
+    function buildPrayerStyle(language = elements.language.value) {
+      const arabic = language === "ar";
+      const profile = elements.prayerProfile.value;
+      const extra = elements.customDirections.value.trim().replace(/\s*\n\s*/g, " ");
+
+      const prayerDepths = {
+        balanced: ["تضرّع متزن ووقور", "balanced reverent supplication"],
+        reverent: ["خشوع واضح وتضرّع صادق", "clear reverence and sincere supplication"],
+        deep: ["تضرّع عميق ومؤثر بصدق وجداني", "deep moving heartfelt supplication"]
+      };
+      const prayerPausePhrases = {
+        natural: ["وقفات طبيعية بين الجمل والدعوات", "natural pauses between invocations"],
+        slightlyLong: ["وقفات أطول قليلًا بين الجمل والدعوات", "slightly longer pauses between invocations"],
+        deep: ["وقفات أعمق بين الدعوات ليتضح المعنى ويستقر الأثر", "deeper reflective pauses between invocations for clarity and gravity"]
+      };
+      const prayerPacePhrases = {
+        reference: ["عبارات ثابتة متأنية غير متعجلة", "steady unhurried phrasing"],
+        slow: ["إلقاء بطيء متأمل مع فسحات طبيعية", "slow contemplative phrasing with natural space"],
+        verySlow: ["إلقاء بطيء جدًا مع فسحات أوسع من غير تقطيع للكلمات", "very slow spacious phrasing without chopping words"],
+        moderate: ["سرعة طبيعية متزنة وواضحة", "measured natural pacing with clear diction"]
+      };
+      const prayerReverbPhrases = {
+        veryDry: ["حيّز شديد القرب وجاف جدًا بلا صدى محسوس تقريبًا", "very close, very dry recording with virtually no audible reverb"],
+        referenceMinimal: ["تسجيل قريب وجاف بصدى ضئيل جدًا", "close, dry recording with minimal reverb"],
+        subtle: ["تسجيل قريب مع أجواء طبيعية خفيفة وصدى قصير جدًا", "close recording with subtle natural room ambience and very short reverb"],
+        gentleSpacious: ["صدى وقور لطيف ومساحة صوتية معتدلة بذيل قصير مضبوط", "gentle spacious reverb with a short controlled tail"]
+      };
+      const endingReverbPhrases = {
+        consistent: ["حافظ على قرب التسجيل وجفافه نفسه حتى الخاتمة", "keep the acoustic equally close and dry through the ending"],
+        slightLift: ["اسمح بزيادة لطيفة جدًا في فسحة الصدى عند الخاتمة دون مبالغة", "allow a very slight lift in spaciousness at the ending, without becoming echoey"],
+        controlledTail: ["اجعل الخاتمة أوسع قليلًا مع ذيل صدى قصير مضبوط", "let the ending bloom slightly with a short controlled reverb tail"]
+      };
+
+      if (profile === "reference") {
+        const base = arabic ? GOLDEN_PRAYER_STYLE_AR : GOLDEN_PRAYER_STYLE_EN;
+        const modifiers = [];
+        const addModifier = (condition, pair) => { if (condition) modifiers.push(pair[arabic ? 0 : 1]); };
+        addModifier(elements.vocal.value !== "maleSolo", [voiceBaseFallbackAr(elements.vocal.value), voiceBaseFallbackEn(elements.vocal.value)]);
+        addModifier(elements.voiceAge.value !== "middleAged" && /^(male|female|men|women)/.test(elements.vocal.value), [voiceAgeFallbackAr(elements.voiceAge.value), voiceAgeFallbackEn(elements.voiceAge.value)]);
+        addModifier(elements.meaningExpression.value !== "natural", [meaningExpressionFallbackAr(elements.meaningExpression.value), meaningExpressionFallbackEn(elements.meaningExpression.value)]);
+        addModifier(elements.recordingProfile.value !== "referenceDry", [recordingProfileFallbackAr(elements.recordingProfile.value), recordingProfileFallbackEn(elements.recordingProfile.value)]);
+        addModifier(elements.prayerReverb.value !== "referenceMinimal", prayerReverbPhrases[elements.prayerReverb.value]);
+        addModifier(elements.endingReverb.value !== "consistent", endingReverbPhrases[elements.endingReverb.value]);
+        addModifier(elements.prayerPauses.value !== "natural", prayerPausePhrases[elements.prayerPauses.value]);
+        addModifier(elements.prayerPace.value !== "reference", prayerPacePhrases[elements.prayerPace.value]);
+        addModifier(elements.supplicationDepth.value !== "reverent", prayerDepths[elements.supplicationDepth.value]);
+        if (extra) modifiers.push(extra);
+        return modifiers.length ? `${base.replace(/\.$/, "")}${arabic ? "، " : "; "}${modifiers.join(arabic ? "، " : "; ")}.` : base;
+      }
+
+      const adult = /^(male|female|men|women)/.test(elements.vocal.value);
+      const ages = {
+        auto: ["", ""],
+        youngAdult: ["شاب بالغ", "young adult"],
+        middleAged: ["متوسط العمر", "middle-aged"],
+        mature: ["ناضج مائل للكِبر", "mature older"]
+      };
+      const voiceBase = {
+        maleSolo: ["صوت رجل عربي منفرد", "Arabic male solo voice"],
+        maleDuet: ["صوتا رجلين عربيين في ثنائي هادئ", "two Arabic male voices in a restrained duet"],
+        menChoir: ["مجموعة أصوات رجال عربية وقورة", "a solemn Arabic male devotional ensemble"],
+        femaleSolo: ["صوت امرأة عربية منفرد", "Arabic female solo voice"],
+        femaleDuet: ["صوتا امرأتين عربيتين في ثنائي هادئ", "two Arabic female voices in a restrained duet"],
+        womenChoir: ["مجموعة أصوات نساء عربية وقورة", "a solemn Arabic female devotional ensemble"],
+        boySolo: ["صوت ولد عربي واضح ومناسب للعمر", "clear age-appropriate Arabic boy voice"],
+        boysChoir: ["مجموعة أصوات أولاد عربية واضحة ومناسبة للعمر", "clear age-appropriate Arabic boys ensemble"],
+        girlSolo: ["صوت بنت عربية واضح ومناسب للعمر", "clear age-appropriate Arabic girl voice"],
+        girlsChoir: ["مجموعة أصوات بنات عربية واضحة ومناسبة للعمر", "clear age-appropriate Arabic girls ensemble"]
+      };
+      const profilePhrases = {
+        natural: ["دعاء عربي خاشع طبيعي غير مصحوب", "unaccompanied natural Arabic devotional supplication"],
+        munajat: ["مناجاة عربية حميمة عميقة غير مصحوبة", "unaccompanied intimate Arabic munajat"],
+        ibtihal: ["ابتهال عربي وقور مؤثر غير مصحوب", "unaccompanied solemn Arabic devotional ibtihal"],
+        adhkar: ["قراءة أذكار عربية واضحة ومتزنة غير مصحوبة", "unaccompanied clear measured Arabic dhikr recitation"]
+      };
+      const expressions = {
+        restrained: ["تعبير هادئ ومقيّد بلا مبالغة؛ تغيّر محدود في الطبقة", "restrained devotional expression with minimal pitch movement and no theatrical exaggeration"],
+        natural: ["ارتفاع وانخفاض طبيعيان في النبرة بحسب معنى الدعاء، من غير تمثيل زائد", "natural expressive rises and falls following the meaning of the prayer, without theatrical delivery"],
+        deep: ["تضرّع عميق وصدق وجداني مع خفض الصوت ورفعه بلطف بحسب المعنى", "deep heartfelt supplication with gentle changes in intensity according to meaning"],
+        dynamic: ["تدرّج تعبيري أوضح يتبع المعنى؛ يلين عند الرجاء ويشتد قليلًا عند الاستعاذة والتضرع", "wider but natural expressive dynamics following meaning, softening in hope and intensifying gently in supplication"]
+      };
+      const recordings = {
+        referenceDry: ["تسجيل قريب وجاف مرجعي", "reference close dry recording"],
+        intimateDry: ["تسجيل شديد القرب وحميم وجاف", "very close intimate dry recording"],
+        subtleRoom: ["تسجيل قريب مع أجواء غرفة طبيعية خفيفة", "close recording with subtle natural room ambience"],
+        warmRoom: ["تسجيل قريب ودافئ مع أجواء لطيفة", "warm close recording with gentle room ambience"]
+      };
+      const texture = textures[arabic ? "ar" : "en"][getPrayerTexture()];
+      const age = adult && elements.voiceAge.value !== "auto" ? ages[elements.voiceAge.value][arabic ? 0 : 1] : "";
+      let voice = voiceBase[elements.vocal.value][arabic ? 0 : 1];
+      if (age) voice = arabic ? `${voice} ${age}` : `${age} ${voice}`;
+      const register = {
+        comfortable: ["في طبقة مريحة وطبيعية", "in a natural comfortable register"],
+        low: ["في مجال منخفض وممتلئ", "in a full lower register"],
+        middle: ["في مجال متوسط واضح", "in a clear mid-range register"],
+        high: ["في مجال أعلى بإشراق طبيعي", "in a naturally brighter upper register"]
+      }[elements.prayerRegister.value];
+      const recitation = profile === "ibtihal"
+        ? ["إلقاء تعبدي واضح وموزون المعنى، غير غنائي وغير قائم على اللحن", "clear devotional recitation, meaning-led rather than songlike or melody-driven"]
+        : ["قراءة واضحة متأنية؛ الكلمات متصلة طبيعيًا ولا تُقسَّم إلى مقاطع مصطنعة", "clear measured recitation with naturally connected words, never chopped into artificial syllables"];
+      const parts = [
+        profilePhrases[profile][arabic ? 0 : 1],
+        voice,
+        texture,
+        register[arabic ? 0 : 1],
+        recitation[arabic ? 0 : 1],
+        prayerPacePhrases[elements.prayerPace.value][arabic ? 0 : 1],
+        expressions[elements.meaningExpression.value][arabic ? 0 : 1],
+        prayerDepths[elements.supplicationDepth.value][arabic ? 0 : 1],
+        prayerPausePhrases[elements.prayerPauses.value][arabic ? 0 : 1],
+        arabic ? arabicPronunciation[elements.pronunciation.value] : pronunciationSettings[elements.pronunciation.value],
+        recordings[elements.recordingProfile.value][arabic ? 0 : 1],
+        prayerReverbPhrases[elements.prayerReverb.value][arabic ? 0 : 1],
+        endingReverbPhrases[elements.endingReverb.value][arabic ? 0 : 1]
+      ];
+      parts.push(arabic ? "وضوح كامل للحروف والكلمات" : "full clarity of consonants and words");
+      parts.push(arabic ? "تنفّس بشري خفيف وطبيعي" : "gentle natural breathing");
+      if (extra) parts.push(extra);
+      return parts.filter(Boolean).join(arabic ? "، " : "; ") + ".";
+
+      function voiceBaseFallbackAr(value) {
+        return ({ maleSolo: "صوت رجل عربي منفرد", maleDuet: "ثنائي رجال عربي", menChoir: "مجموعة رجال عربية", femaleSolo: "صوت امرأة عربية منفرد", femaleDuet: "ثنائي نسائي عربي", womenChoir: "مجموعة نساء عربية", boySolo: "صوت ولد عربي", boysChoir: "مجموعة أولاد عربية", girlSolo: "صوت بنت عربية", girlsChoir: "مجموعة بنات عربية" }[value] || "صوت عربي بشري");
+      }
+      function voiceBaseFallbackEn(value) {
+        return ({ maleSolo: "Arabic male solo voice", maleDuet: "two Arabic male voices", menChoir: "Arabic male ensemble", femaleSolo: "Arabic female solo voice", femaleDuet: "two Arabic female voices", womenChoir: "Arabic female ensemble", boySolo: "Arabic boy voice", boysChoir: "Arabic boys ensemble", girlSolo: "Arabic girl voice", girlsChoir: "Arabic girls ensemble" }[value] || "Arabic human voice");
+      }
+      function voiceAgeFallbackAr(value) {
+        return ({ youngAdult: "صوت شاب بالغ", middleAged: "صوت متوسط العمر", mature: "صوت ناضج مائل للكِبر" }[value] || "");
+      }
+      function voiceAgeFallbackEn(value) {
+        return ({ youngAdult: "young adult voice", middleAged: "middle-aged voice", mature: "mature older voice" }[value] || "");
+      }
+      function meaningExpressionFallbackAr(value) {
+        return ({ restrained: "تعبير هادئ ومقيّد", natural: "تعبير طبيعي يتبع المعنى", deep: "تعبير عميق ومتضرع", dynamic: "تعبير متدرج أوضح بحسب المعنى" }[value] || "");
+      }
+      function meaningExpressionFallbackEn(value) {
+        return ({ restrained: "restrained devotional expression", natural: "natural expression following meaning", deep: "deep heartfelt expression", dynamic: "more dynamic expression following meaning" }[value] || "");
+      }
+      function recordingProfileFallbackAr(value) {
+        return ({ referenceDry: "تسجيل قريب وجاف", intimateDry: "تسجيل شديد القرب وحميم", subtleRoom: "تسجيل قريب مع أجواء غرفة خفيفة", warmRoom: "تسجيل دافئ بأجواء لطيفة" }[value] || "");
+      }
+      function recordingProfileFallbackEn(value) {
+        return ({ referenceDry: "close dry recording", intimateDry: "very close intimate recording", subtleRoom: "close recording with subtle room ambience", warmRoom: "warm close recording with gentle ambience" }[value] || "");
+      }
+    }
+
     function buildStyle(language = elements.language.value) {
+      if (isPrayerMode()) return buildPrayerStyle(language);
       const arabic = language === "ar";
       const resolved = resolvePerformance();
       const compact = elements.styleDensity.value === "compact";
@@ -2183,7 +2656,7 @@
 
     function buildExclude(language = elements.language.value) {
       const arabic = language === "ar";
-      const resolved = resolvePerformance();
+      const resolved = isPrayerMode() ? { tone: "", texture: getPrayerTexture(), strong: false, technique: "natural" } : resolvePerformance();
       const focused = elements.excludeMode.value === "focused";
       const core = arabic
         ? ["آلات موسيقية", "مصاحبة آلية", "طبول", "إيقاع فموي", "محاكاة أصوات الآلات"]
@@ -2193,11 +2666,27 @@
         : ["hand drums", "percussion", "beatboxing", "synthesizers", "robotic vocals", "heavy autotune"];
       const exclusions = [...core, ...(focused ? [] : extras)];
       const add = (ar, en) => exclusions.push(arabic ? ar : en);
+      if (isPrayerMode()) {
+        add("غناء لحني", "melody-driven singing");
+        add("إيقاع غنائي منتظم", "songlike rhythmic pulse");
+        add("تقطيع الكلمات إلى مقاطع مصطنعة", "chopped syllabic delivery");
+        if (elements.arrangement.value === "unison" && /Solo$/.test(elements.vocal.value)) add("جوقة خلفية", "background choir");
+        if (elements.endingReverb.value === "consistent") {
+          add("زيادة الصدى في الخاتمة", "swelling ending reverb");
+          add("ذيل صدى طويل", "long reverb tail");
+          add("أجواء قاعة واسعة", "large hall ambience");
+          add("صدى كاتدرائي", "cathedral-like echo");
+        }
+        if (elements.prayerReverb.value === "veryDry" || elements.prayerReverb.value === "referenceMinimal") {
+          add("صدى كثيف", "heavy reverb");
+          add("صدى إلكتروني", "electronic echo");
+        }
+      }
       if (resolved.tone) {
         add("نواح", "wailing");
         add("بكاء مبالغ فيه", "exaggerated sobbing");
       }
-      if (elements.tempo.value === "free") add("نبض منتظم", "regular rhythmic pulse");
+      if (getActiveTempoKey() === "free") add("نبض منتظم", "regular rhythmic pulse");
       if (!elements.humming.checked) add("آهات خلفية", "background humming");
       if (!focused) {
         if (!elements.naturalBreaths.checked) add("ضجيج تنفّس بارز", "prominent breath noise");
@@ -2226,8 +2715,11 @@
 
     function buildEditPrompt() {
       const strong = resolvePerformance().strong;
-      const goal = strong ? "ارفع حماس الأداء وبروز الصوت والتأكيد اللفظي، واجعل قوة الإلقاء مسموعة بالفعل." : "اضبط التعبير والملمس الصوتي وفق الطابع المطلوب.";
-      return `عدّل الأداء الصوتي لهذا المقطع فقط دون إعادة بناء بقية النشيد، واحفظ الكلمات العربية وترتيبها ومعناها كما هي. ${goal} اجعل الأداء وفق هذا الوصف: ${buildStyle("ar")} استبعد هذه العناصر من التسجيل المعدّل: ${buildExclude("ar")}. حافظ على طابع الأصوات البشرية، وعلى وضوح الكلمات من البداية إلى النهاية.`;
+      const goal = isPrayerMode()
+        ? "حافظ على الوقار والخشوع والسرعة الطبيعية، واجعل النبرة تستجيب لمعنى الدعاء دون تقطيع الكلمات أو تحويلها إلى غناء."
+        : strong ? "ارفع حماس الأداء وبروز الصوت والتأكيد اللفظي، واجعل قوة الإلقاء مسموعة بالفعل." : "اضبط التعبير والملمس الصوتي وفق الطابع المطلوب.";
+      const work = isPrayerMode() ? "النص التعبدي" : "النشيد";
+      return `عدّل الأداء الصوتي لهذا المقطع فقط دون إعادة بناء بقية ${work}، واحفظ الكلمات العربية وترتيبها ومعناها كما هي. ${goal} اجعل الأداء وفق هذا الوصف: ${buildStyle("ar")} استبعد هذه العناصر من التسجيل المعدّل: ${buildExclude("ar")}. حافظ على طابع الأصوات البشرية، وعلى وضوح الكلمات من البداية إلى النهاية.`;
     }
 
     function buildSectionTag(label, cue) {
@@ -2257,18 +2749,20 @@
         const isLast = index === total - 1;
         const parts = [];
 
-        const includeIntro = isFirst && resolved.entrance === "ah";
-        const includeChorus = Boolean(chorus) && (elements.chorusPlacement.value === "each" || isLast || (elements.chorusPlacement.value === "alternating" && (index + 1) % 2 === 0));
+        const plainPrayer = isPrayerMode() && elements.plainPrayerLyrics.checked;
+        const includeIntro = !plainPrayer && isFirst && resolved.entrance === "ah";
+        const includeChorus = !plainPrayer && Boolean(chorus) && (elements.chorusPlacement.value === "each" || isLast || (elements.chorusPlacement.value === "alternating" && (index + 1) % 2 === 0));
         if (includeIntro) parts.push(buildSectionTag("Intro", "soft human ah"), "آه", "");
-        parts.push(buildSectionTag(`Verse ${index + 1}`, verseCue), verse);
+        if (plainPrayer) parts.push(verse);
+        else parts.push(buildSectionTag(`Verse ${index + 1}`, verseCue), verse);
         if (includeChorus) parts.push("", buildSectionTag("Chorus", chorusCue), chorus);
-        const repeatLine = isLast && elements.humanRepeat.checked;
+        const repeatLine = !plainPrayer && isLast && elements.humanRepeat.checked;
         if (repeatLine) {
           parts.push("", buildSectionTag(chorus ? "Outro" : "Chorus", chorus ? "full group" : chorusCue));
           if (elements.groupTags.checked && resolved.hasResponse) parts.push("[All]");
           parts.push(lines[lines.length - 1]);
         }
-        if (isLast && endTag) parts.push("", endTag);
+        if (!plainPrayer && isLast && endTag) parts.push("", endTag);
 
         // Budget the combined preview, including blank lines between chunks.
         const separators = index ? 2 : 0;
@@ -2324,6 +2818,18 @@
     function getPerformanceSummary() {
       const r = resolvePerformance();
       const curve = elements.curve.options[[...elements.curve.options].findIndex(option => option.value === r.curve)].text;
+      if (isPrayerMode()) {
+        const profile = elements.prayerProfile.options[elements.prayerProfile.selectedIndex].text;
+        const expression = elements.meaningExpression.options[elements.meaningExpression.selectedIndex].text;
+        const recording = elements.recordingProfile.options[elements.recordingProfile.selectedIndex].text;
+        const reverb = elements.prayerReverb.options[elements.prayerReverb.selectedIndex].text;
+        const endingReverb = elements.endingReverb.options[elements.endingReverb.selectedIndex].text;
+        const pauses = elements.prayerPauses.options[elements.prayerPauses.selectedIndex].text;
+        const depth = elements.supplicationDepth.options[elements.supplicationDepth.selectedIndex].text;
+        const pace = elements.prayerPace.options[elements.prayerPace.selectedIndex].text;
+        const register = elements.prayerRegister.options[elements.prayerRegister.selectedIndex].text;
+        return `${profile}؛ ${elements.voiceAge.options[elements.voiceAge.selectedIndex].text}؛ ${register}؛ ${textures.ar[getPrayerTexture()]}؛ ${expression}؛ ${depth}؛ ${pace}؛ ${pauses}؛ ${recording}؛ ${reverb}؛ ${endingReverb}؛ ${elements.plainPrayerLyrics.checked ? "نص مباشر بلا وسوم غنائية" : "بنية مقاطع سونو"}.`;
+      }
       return `قوة ${r.energy} من 5؛ ${textures.ar[r.texture]}؛ ${curve}.${r.tone ? ` نبرة الرثاء: ${elegyTones[r.tone][0]}.` : ""} ${r.strong ? "الحماس هنا في الجهر وبروز الكلمات، مع إبقاء الموانع الخاصة بالآلات والإيقاع." : "تركيز على التعبير ووضوح الكلمات مع إبقاء الأصوات بشرية فقط."}${r.notes.length ? ` المواءمة والملاحظات: ${r.notes.join("؛ ")}.` : ""}`;
     }
 
@@ -2340,9 +2846,10 @@
     }
 
     function getSunoRecommendations() {
-      const r = resolvePerformance();
-      const seconds = generated.chunks.reduce((sum, chunk) => sum + estimateChunkSeconds(chunk.spokenText, elements.tempo.value), 0);
+      const r = isPrayerMode() ? { strong: false } : resolvePerformance();
+      const seconds = generated.chunks.reduce((sum, chunk) => sum + estimateChunkSeconds(chunk.spokenText, getActiveTempoKey()), 0);
       const result = [
+        ...(isPrayerMode() ? [elements.prayerProfile.value === "reference" ? "الدعاء — القالب المرجعي: ابدأ بالستايل كما هو ولا تضف أوصافًا كثيرة؛ قوته في بساطته وتحديده للصوت والسرعة والتسجيل." : "الدعاء: ابدأ بخيار النص المباشر بلا وسوم Verse/Chorus، وحافظ على سرعة متأنية وصدى ضئيل ثم غيّر عنصرًا واحدًا في كل تجربة.", elements.endingReverb.value === "consistent" ? "الخاتمة: اختر «ثابت مثل بقية التسجيل» إذا لاحظت أن سونو يوسّع الصدى في النهاية أكثر من اللازم." : "الخاتمة: بما أنك سمحت بزيادة الصدى في النهاية، راقب ألا يتحول الأثر إلى قاعة واسعة أو ذيل صدى طويل."] : []),
         "Variety: اضبطه على Off. أي مستوى أعلى يجعل سونو يعيد صياغة وصف الأسلوب ويوسّعه، فيفقد البرومبت دقته ويبعد المقطعين عن بعضهما.",
         "Weirdness وStyle Influence: افتراضيهما 50 و50. غيّر إعدادًا واحدًا في كل مقارنة حتى تعرف أثره.",
         "Exclude Styles: من Advanced Mode ← More Options (Pro / Premier). الصق قائمة الموانع كما هي، ولا تكتب صيغة النفي داخل نص الأسلوب.",
@@ -2365,7 +2872,7 @@
 
     function buildWorkFile() {
       return [
-        "=== ملف عمل الإنشاد / Suno nasheed ===",
+        `=== ملف عمل ${isPrayerMode() ? "الدعاء والابتهال" : "الإنشاد"} / Suno ===`,
         `Model: ${generated.model}`,
         `Prompt language: ${elements.language.value === "ar" ? "Arabic" : "English"}`,
         `Limits: style ${generated.style.length}/1000${generated.styleTrimmed ? " (auto-trimmed)" : ""} · exclude ${generated.exclude.length}/1000 · lyrics ${generated.combined.length}/5000`,
@@ -2394,7 +2901,7 @@
 
       const lines = getLines();
       if (!lines.length) {
-        elements.error.textContent = "أدخل أبيات القصيدة أولًا.";
+        elements.error.textContent = isPrayerMode() ? "أدخل نص الدعاء أو الابتهال أولًا." : "أدخل أبيات القصيدة أولًا.";
         elements.error.classList.add("is-visible");
         elements.lyrics.focus();
         return false;
@@ -2448,7 +2955,7 @@
 
         const head = document.createElement("div");
         head.className = "chunk-head";
-        const durationLabel = formatDuration(estimateChunkSeconds(chunk.spokenText, elements.tempo.value));
+        const durationLabel = formatDuration(estimateChunkSeconds(chunk.spokenText, getActiveTempoKey()));
         const chars = chunk.text.length;
         const charBadgeClass = chars > modelLimits.lyrics ? "badge badge-over" : "badge";
         head.innerHTML = `<span>${chunk.title}</span><span class="chunk-head-badges"><span class="badge badge-duration">${durationLabel} تقديريًا</span><span class="${charBadgeClass}">${chars} / ${modelLimits.lyrics} حرف</span><span class="badge">المقطع ${index + 1}</span></span>`;
@@ -2459,9 +2966,9 @@
 
       const count = generated.chunks.length;
       elements.badge.textContent = `${count} ${count === 1 ? "مقطع" : "مقاطع"}`;
-      const estimatedSeconds = generated.chunks.reduce((sum, chunk) => sum + estimateChunkSeconds(chunk.spokenText, elements.tempo.value), 0);
+      const estimatedSeconds = generated.chunks.reduce((sum, chunk) => sum + estimateChunkSeconds(chunk.spokenText, getActiveTempoKey()), 0);
       const maxModeNote = maxModeActive(estimatedSeconds) ? " · Max Mode موصى به" : "";
-      elements.summary.textContent = `${modelLabels[generated.model]} · ${lines.length} أسطر · ${count} ${count === 1 ? "مقطع" : "مقاطع"} · المدة ${formatDuration(estimatedSeconds)} تقديريًا${maxModeNote}.`;
+      elements.summary.textContent = `${isPrayerMode() ? "دعاء وابتهال" : "إنشاد"} · ${modelLabels[generated.model]} · ${lines.length} أسطر · ${count} ${count === 1 ? "مقطع" : "مقاطع"} · المدة ${formatDuration(estimatedSeconds)} تقديريًا${maxModeNote}.`;
       setResultsStale(false);
       elements.output.classList.add("is-visible");
       elements.output.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -2518,12 +3025,12 @@
 
     document.getElementById("downloadButton").addEventListener("click", () => {
       if (!generated.combined || resultsStale) return;
-      downloadText("\uFEFF" + generated.workFile, "suno-nasheed-workfile.txt", "text/plain;charset=utf-8");
+      downloadText("\uFEFF" + generated.workFile, isPrayerMode() ? "suno-prayer-workfile.txt" : "suno-nasheed-workfile.txt", "text/plain;charset=utf-8");
       showToast("تم تنزيل الأسلوب والموانع والكلمات والمقاطع");
     });
 
     function validateProject(project) {
-      if (!project || project.schema !== "nasheed-suno-project" || ![1, 2, 3].includes(project.version) ||
+      if (!project || project.schema !== "nasheed-suno-project" || ![1, 2, 3, 4].includes(project.version) ||
           typeof project.lyrics !== "string" || project.lyrics.length > 1000000 ||
           !project.settings || typeof project.settings !== "object" || Array.isArray(project.settings)) {
         throw new Error("Invalid project");
@@ -2541,7 +3048,7 @@
     }
 
     document.getElementById("saveProjectButton").addEventListener("click", () => {
-      const project = { schema: "nasheed-suno-project", version: 3, lyrics: elements.lyrics.value, settings: getSettings() };
+      const project = { schema: "nasheed-suno-project", version: 4, lyrics: elements.lyrics.value, settings: getSettings() };
       downloadText(JSON.stringify(project, null, 2), "nasheed-suno-project.json", "application/json;charset=utf-8");
       showToast("تم حفظ الكلمات والإعدادات في ملف مشروع");
     });
